@@ -1,12 +1,9 @@
+-- Grounded in stingray-flat-database (contracts/QmoosaLaunchpadToken.sol, contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def stingray_flat_databaseUnitCostWei : Nat := 100000
+def stingray_flat_databaseMaxCap : Nat := 10000
+def stingray_flat_databaseDecimals : Nat := 18
+inductive StingrayFlatDatabaseErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
